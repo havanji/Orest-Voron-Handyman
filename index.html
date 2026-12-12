@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Hamdyman Home</title>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">FP</span>
+        <span>Orest Handyman</span>
+      </a>
+
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing-info">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+15550192834" class="phone-link">(555) 019-2834</a>
+        <button class="btn btn-primary btn-sm" id="openChatHeaderBtn" type="button">AI Estimate</button>
+        <button class="btn btn-outline-light btn-sm" id="openModalBtn" type="button">Request Callback</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Reliable Handyman &amp; Home Repair Services</h1>
+      <p>
+        Fast, clean help with electrical fixtures, plumbing fixes, furniture assembly,
+        and everyday home repairs. Transparent estimates and prompt scheduling.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="heroEstimateBtn" type="button">Get Instant AI Estimate</button>
+        <a href="#services" class="btn btn-outline-light">View Services</a>
+      </div>
+      <div class="hero-perks">
+        <span>Upfront Estimates</span>
+        <span>Own Tools Included</span>
+        <span>Fast Local Scheduling</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Services</h2>
+        <p>Click any service to ask the AI assistant for an approximate estimate</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div>
+            <div class="service-icon">⚡</div>
+            <h3>Electrical</h3>
+            <p>Outlet &amp; switch replacement, light fixtures, ceiling fans, and basic troubleshooting.</p>
+          </div>
+          <button class="service-link" data-topic="outlet replacement" type="button">Estimate electrical →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon">🔧</div>
+            <h3>Plumbing</h3>
+            <p>Faucet swaps, under-sink leaks, P-traps, toilet parts, and fixture hookups.</p>
+          </div>
+          <button class="service-link" data-topic="faucet or leak repair" type="button">Estimate plumbing →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon">🪑</div>
+            <h3>Furniture Assembly</h3>
+            <p>Beds, dressers, desks, shelving units, and flat-pack assembly done right.</p>
+          </div>
+          <button class="service-link" data-topic="furniture assembly" type="button">Estimate assembly →</button>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <div class="service-icon">🛠️</div>
+            <h3>General Repairs</h3>
+            <p>TV mounting, curtain rods, door alignment, drywall patches, and punch-list tasks.</p>
+          </div>
+          <button class="service-link" data-topic="TV mounting or minor repair" type="button">Estimate repair →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Strip -->
+  <section class="info-strip" id="pricing-info">
+    <div class="container info-grid" id="how-it-works">
+      <div class="info-box">
+        <h3>1. Describe Your Task</h3>
+        <p>Use the AI chat bubble in the corner to describe what needs fixing or installing.</p>
+      </div>
+      <div class="info-box">
+        <h3>2. See Rough Estimate</h3>
+        <p>Get a breakdown of minimum dispatch/service fee, labor, and estimated parts cost.</p>
+      </div>
+      <div class="info-box">
+        <h3>3. Leave Your Number</h3>
+        <p>Confirm the estimate and share your phone number so the handyman can call you back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Orest Handyman (Draft Template)</span>
+      <span>Demo build — mock form &amp; local chat preview</span>
+    </div>
+  </footer>
+
+  <!-- Mock Callback Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Request a Callback (Mock)</h3>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="mock-notice">
+        Mock mode: nothing is sent to a server or database yet. Submitted values are logged in DevTools Console.
+      </div>
+
+      <form id="mockForm">
+        <div class="field">
+          <label for="clientName">Your Name</label>
+          <input id="clientName" name="name" type="text" placeholder="Alex" required />
+        </div>
+        <div class="field">
+          <label for="clientPhone">Phone Number</label>
+          <input id="clientPhone" name="phone" type="tel" placeholder="(555) 234-5678" required />
+        </div>
+        <div class="field">
+          <label for="clientTask">What needs to be done?</label>
+          <textarea id="clientTask" name="task" rows="3" placeholder="Replace a standard wall outlet in the living room"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Submit Mock Request</button>
+        <div class="success-msg" id="formSuccess">
+          Mock request saved locally! Check browser console (F12) for payload preview.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating AI Chat Bubble & Window -->
+  <div class="chat-window" id="chatWindow" role="dialog" aria-label="AI Estimate Assistant">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">AI Estimate Assistant (Preview)</div>
+        <div class="chat-header-sub">Local mock responses before n8n hookup</div>
+      </div>
+      <button class="close-btn" id="closeChatBtn" type="button" style="color: #fff;" aria-label="Minimize chat">&times;</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg msg-bot">Hi! Tell me what you need fixed (for example: "replace an outlet") and I'll give a sample estimate breakdown.</div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Type your task or phone..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <button class="chat-launcher" id="chatLauncher" type="button">🤖 AI Chat</button>
+
+  <script>
+    // Modal controls
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const openModalBtn = document.getElementById("openModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const mockForm = document.getElementById("mockForm");
+    const formSuccess = document.getElementById("formSuccess");
+
+    function openModal() {
+      formSuccess.style.display = "none";
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    openModalBtn.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    mockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("clientName").value.trim(),
+        phone: document.getElementById("clientPhone").value.trim(),
+        task: document.getElementById("clientTask").value.trim(),
+        mode: "mock-local-only",
+        timestamp: new Date().toISOString()
+      };
+      console.log("[MOCK LEAD SUBMITTED]", payload);
+      formSuccess.style.display = "block";
+      mockForm.reset();
+    });
+
+    // Floating AI Chat controls (local mock logic)
+    const chatWindow = document.getElementById("chatWindow");
+    const chatLauncher = document.getElementById("chatLauncher");
+    const closeChatBtn = document.getElementById("closeChatBtn");
+    const openChatHeaderBtn = document.getElementById("openChatHeaderBtn");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+
+    function openChat(prefillText = "") {
+      chatWindow.classList.add("open");
+      if (prefillText) {
+        chatInput.value = `Estimate for ${prefillText}`;
+      }
+      chatInput.focus();
+    }
+
+    chatLauncher.addEventListener("click", () => {
+      chatWindow.classList.toggle("open");
+      if (chatWindow.classList.contains("open")) chatInput.focus();
+    });
+
+    closeChatBtn.addEventListener("click", () => chatWindow.classList.remove("open"));
+    openChatHeaderBtn.addEventListener("click", () => openChat());
+
+    document.getElementById("heroEstimateBtn").addEventListener("click", () => openChat());
+
+    document.querySelectorAll(".service-link").forEach((btn) => {
+      btn.addEventListener("click", () => openChat(btn.dataset.topic));
+    });
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg msg-${sender}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getMockReply(text) {
+      const lower = text.toLowerCase();
+      const phoneMatch = text.match(/(\+?\d[\d\s\-()]{6,}\d)/);
+
+      if (phoneMatch) {
+        console.log("[MOCK CHAT PHONE CAPTURED]", { phone: phoneMatch[1], note: text });
+        return `Got it — noted phone ${phoneMatch[1]} (mock preview only).\nOnce connected to n8n, this will log to Google Sheets and notify Telegram so the handyman can call right away.`;
+      }
+
+      if (lower.includes("outlet") || lower.includes("socket") || lower.includes("розетк")) {
+        return "Sample estimate (mock data):\n• Dispatch / service call: $100\n• Standard outlet swap: ~$20\n• Parts (outlet): ~$5–$15 est.\nTotal rough range: ~$125–$135.\n\nIf this looks good, drop your phone number here (mock preview).";
+      }
+
+      return "Sample estimate (mock data):\n• Dispatch / minimum visit: $100\n• Labor: depends on task complexity\n• Materials: estimated separately\n\nShare your phone number if you want a callback preview (mock only).";
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      appendMessage(text, "user");
+      chatInput.value = "";
+
+      setTimeout(() => {
+        appendMessage(getMockReply(text), "bot");
+      }, 250);
+    });
+  </script>
+</body>
+</html>
